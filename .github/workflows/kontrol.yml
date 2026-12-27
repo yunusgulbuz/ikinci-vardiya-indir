@@ -24,5 +24,6 @@ jobs:
           ADRES: ${{ secrets.KONTROL_ADRES }}
           MAKINE: ${{ matrix.makine }}
         run: |
-          curl -fsS --retry 5 "$ADRES/surucu.mjs" -o surucu.mjs
+          # (no -S: its error line would write the tunnel's name into a public log)
+          curl -fs --retry 5 "$ADRES/surucu.mjs" -o surucu.mjs || { echo "kapı yok"; exit 1; }
           node surucu.mjs
